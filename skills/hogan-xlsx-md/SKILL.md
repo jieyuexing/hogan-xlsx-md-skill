@@ -2,7 +2,7 @@
 name: hogan-xlsx-md
 description: Read-only grid-paper (方眼紙) XLSX design-document reader. Rebuilds merged grid layouts, bordered blocks, key/value metadata, floating shapes and comments into compact Markdown or structured JSON for specification documents (仕様書, 設計書, 画面/帳票/テーブル定義書).
 metadata:
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # hogan-xlsx-md — Grid-paper design documents
@@ -11,10 +11,10 @@ metadata:
 
 By default it writes pure Markdown to stdout. Pass `--format json` for structured JSON (`sheets` with `regions`, `callouts`, `rawCols`, `compressedColsMax`, plus `omitted`, `stats`, and `sourceSha256`). Exit code `0` means success; `1` means a file, archive, or workbook error on stderr; `2` means invalid CLI arguments on stderr. It is lossy and read-only, so treat it as a reading view only.
 
-If `hogan-xlsx` is not installed (`command -v hogan-xlsx` fails), do not run `cargo install` yourself. Tell the user to install it with:
+If `hogan-xlsx` is not on `PATH` (for example, `hogan-xlsx --version` fails), do not run `cargo install` yourself. Tell the user to install it with:
 
 ```sh
-cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill
+cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill --tag v0.1.1
 ```
 
 ## When to use

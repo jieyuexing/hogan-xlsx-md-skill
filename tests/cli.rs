@@ -160,7 +160,37 @@ fn cli_reports_file_errors_with_exit_1_and_arg_errors_with_exit_2() {
     let ver_out = Command::new(bin).arg("--version").output().unwrap();
     assert!(ver_out.status.success());
     let ver = String::from_utf8(ver_out.stdout).unwrap();
-    assert!(ver.contains("hogan-xlsx 0.1.0"), "{ver}");
+    let expected_ver = format!("hogan-xlsx {}", env!("CARGO_PKG_VERSION"));
+    assert!(ver.contains(&expected_ver), "{ver}");
+}
+
+#[test]
+fn docs_and_skill_pin_current_package_version_and_avoid_posix_only_checks() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let version = env!("CARGO_PKG_VERSION");
+    let base_cmd = "cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill";
+    let pinned_cmd = format!("{base_cmd} --tag v{version}");
+
+    let skill_md = fs::read_to_string(root.join("skills/hogan-xlsx-md/SKILL.md")).unwrap();
+    assert!(
+        skill_md.contains(&format!("  version: {version}\n")),
+        "SKILL.md metadata.version must match Cargo.toml {version}"
+    );
+    assert!(
+        !skill_md.contains("command -v"),
+        "SKILL.md must not rely on POSIX-only `command -v`"
+    );
+
+    for rel in ["skills/hogan-xlsx-md/SKILL.md", "README.md", "AGENTS.md"] {
+        let content = fs::read_to_string(root.join(rel)).unwrap();
+        let total = content.matches(base_cmd).count();
+        let pinned = content.matches(&pinned_cmd).count();
+        assert!(total > 0, "{rel} must include the cargo install command");
+        assert_eq!(
+            total, pinned,
+            "{rel} has cargo install commands not pinned to --tag v{version}"
+        );
+    }
 }
 
 #[test]

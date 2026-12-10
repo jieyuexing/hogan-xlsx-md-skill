@@ -22,7 +22,7 @@ Read [skills/hogan-xlsx-md/SKILL.md](skills/hogan-xlsx-md/SKILL.md); it is the a
 Install the CLI binary (`hogan-xlsx`):
 
 ```sh
-cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill
+cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill --tag v0.1.1
 ```
 
 Do not run `cargo install` on your own if `hogan-xlsx` is missing; tell the user the install command and wait for them to install it or grant consent.
@@ -71,4 +71,4 @@ cargo test
 
 ## 中文摘要
 
-用 `npx skills add jieyuexing/hogan-xlsx-md-skill` 安装 Skill，或把 `skills/hogan-xlsx-md/` 复制到 Agent 的 skill 目录，先读 `SKILL.md`。CLI 用 `cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill` 安装；缺二进制时只把安装命令告诉用户，不要擅自执行安装。默认 `hogan-xlsx <file.xlsx>` 输出纯 Markdown；`--format json` 输出结构化结果（含每张表的 `rawCols` 与 `compressedColsMax`，可用于判断是不是方眼紙）。普通数据清单、需要精确坐标或改表时走通用表格工具；遇 `.xls` 提示用户在 Excel 另存为 `.xlsx`；仓库内只放代码生成的合成夹具，不入库外部 `.xlsx`。
+用 `npx skills add jieyuexing/hogan-xlsx-md-skill` 安装 Skill，或把 `skills/hogan-xlsx-md/` 复制到 Agent 的 skill 目录，先读 `SKILL.md`。CLI 用 `cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill --tag v0.1.1` 安装；缺二进制时只把安装命令告诉用户，不要擅自执行安装。默认 `hogan-xlsx <file.xlsx>` 输出纯 Markdown；`--format json` 输出结构化结果（含每张表的 `rawCols` 与 `compressedColsMax`，可用于判断是不是方眼紙）。普通数据清单、需要精确坐标或改表时走通用表格工具；遇 `.xls` 提示用户在 Excel 另存为 `.xlsx`；仓库内只放代码生成的合成夹具，不入库外部 `.xlsx`。

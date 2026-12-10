@@ -43,7 +43,7 @@ As of December 2026, from each project's README and source:
 Install the CLI binary:
 
 ```sh
-cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill
+cargo install --locked --git https://github.com/jieyuexing/hogan-xlsx-md-skill --tag v0.1.1
 ```
 
 Install the Agent Skill:
